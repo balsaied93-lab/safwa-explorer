@@ -120,9 +120,9 @@ button{font:inherit;color:inherit}
 .city.t1 span{font-size:23px;font-weight:700;color:var(--ink)}
 .city.t1::before{left:-10px;top:-10px;width:20px;height:20px;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold-d),0 3px 8px #33251e55}
 .city.t1[data-pos=b] span{top:14px}.city.t1[data-pos=l] span{right:18px}.city.t1[data-pos=r] span{left:18px}
-.hotel.main b{background:var(--gold);border:4px solid #fff;box-shadow:0 0 0 3px var(--crimson),0 3px 10px #33251e55}
+.hotel.main b{left:-13px;top:-13px;width:26px;height:26px;background:var(--crimson);border:4px solid #fff;box-shadow:0 0 0 2px var(--crimson),0 3px 10px #33251e55}
 .legend .mc{width:18px;height:18px;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold-d)}
-.legend .yh{width:18px;height:18px;background:#fff;border:5px solid var(--crimson)}
+.legend .yh{width:18px;height:18px;background:var(--crimson);border:3px solid #fff;box-shadow:0 0 0 2px var(--crimson)}
 .modes{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
 .modes span{font-size:16px;color:var(--muted);font-weight:600}
 .seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -140,10 +140,12 @@ button{font:inherit;color:inherit}
 .hotel b{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:#fff;border:7px solid var(--crimson);box-shadow:0 3px 10px #33251e55}
 .hotel b::before,.hotel b::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--crimson);animation:ring 2.4s ease-out infinite}
 .hotel b::after{animation-delay:1.2s}
-.hotel span{position:absolute;left:0;bottom:28px;transform:translateX(-50%);white-space:nowrap;background:var(--crimson);color:#fff;font-size:18px;padding:3px 12px;border-radius:9px;font-weight:600}
+.hotel span{position:absolute;left:0;bottom:24px;transform:translateX(-50%);white-space:nowrap;color:var(--crimson);font-size:23px;font-weight:700;text-shadow:0 0 6px #fff,0 0 3px #fff,0 0 2px #fff}
 .hide{display:none!important}
 .pin.nolab em{display:none}
 .hotel.below span{bottom:auto;top:28px}
+.hotel.main span{bottom:auto;top:0;left:22px;transform:translateY(-50%)}
+[dir=rtl] .hotel.main span{left:22px}
 .ribbon{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:#fff;border:2px solid var(--crimson);color:var(--crimson);font-size:30px;font-weight:600;padding:14px 44px;border-radius:99px;pointer-events:none;box-shadow:0 8px 30px #33251e33;opacity:0;transition:opacity .6s}
 .attract .ribbon{opacity:1;animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{50%{box-shadow:0 0 0 16px #a7313318}}
@@ -401,7 +403,7 @@ function visibility(animate) {
     if (it.kind === 'sea') show = k < 2.5;
     if (it.kind === 'ghost') show = S.sec === it.ref.sec;
     if (it.kind === 'city') show = home ? (it.ref.tier === 1 || k > 1.3) : (S.sec === 'riyadh' || S.sec === 'east') && it.ref.tier === 1 && k < 30;
-    if (it.kind === 'hotel') { show = ['home','makkah','more'].includes(S.sec); it.el.classList.toggle('main', home || S.sec === 'more'); it.el.querySelector('span').classList.toggle('hide', S.sec !== 'makkah' && S.sec !== 'home'); it.el.classList.toggle('below', S.sec === 'makkah'); }
+    if (it.kind === 'hotel') { show = ['home','makkah','more'].includes(S.sec); it.el.classList.toggle('main', home || S.sec === 'more'); it.el.querySelector('span').classList.toggle('hide', S.sec !== 'makkah' && S.sec !== 'home'); it.el.classList.toggle('below', S.sec === 'makkah'); it.el.querySelector('span').textContent = S.sec === 'makkah' ? (S.lang === 'ar' ? 'الصفوة رويال أوركيد' : 'Al Safwah Royale Orchid') : T().cities.makkah; }
     if (it.kind === 'pin') {
       const p = it.ref; show = pinShown(p);
       it.el.classList.toggle('sel', S.sel === p.id);
@@ -556,7 +558,7 @@ function renderPanel() {
   let i = 3;
   if (S.sec === 'home') {
     html += `<div class="sub fx" style="--i:${i++}">${esc(X[S.lang].hl)}</div><div class="list">` + ['haram','nabawi','quba','turaif','ahsa','hegra'].map(id => row(byId[id], false, i++)).join('') + '</div>';
-    html += `<div class="sub fx" style="--i:${i++}">${esc(X[S.lang].legend)}</div><div class="legend fx" style="--i:${i++}">` + ['religious','mashaer','historic','tourism','transport','air'].map(c => `<div ${catVar(c)}><i></i>${esc(u.cats[c])}</div>`).join('') + `<div><i class="mc"></i>${esc(MODE[S.lang].mc)}</div><div><i class="yh"></i>${esc(u.here)}</div></div>`;
+    html += `<div class="sub fx" style="--i:${i++}">${esc(X[S.lang].legend)}</div><div class="legend fx" style="--i:${i++}">` + ['religious','mashaer','historic','tourism','transport','air'].map(c => `<div ${catVar(c)}><i></i>${esc(u.cats[c])}</div>`).join('') + `<div><i class="mc"></i>${esc(MODE[S.lang].mc)}</div><div><i class="yh"></i>${esc(t.cities.makkah)}</div></div>`;
     html += `<p class="note fx" style="--i:${i++}">${esc(u.approx)}</p>
       <div class="modes fx" style="--i:${i++}"><span>${esc(MODE[S.lang].t)}</span><div class="seg"><button type="button" data-m="motion" aria-pressed="${S.mode === 'motion'}">${esc(MODE[S.lang].m)}</button><button type="button" data-m="static" aria-pressed="${S.mode === 'static'}">${esc(MODE[S.lang].s)}</button></div></div>
       ${S.mode === 'motion' ? `<button type="button" class="ghostbtn fx" style="--i:${i++}" id="preview">${esc(X[S.lang].preview)}</button>` : ''}`;
@@ -626,7 +628,6 @@ function setLang(l) {
     if (it.kind === 'city') it.el.firstChild.textContent = t.cities[it.ref.k];
     if (it.kind === 'pin') { it.el.querySelector('em').textContent = it.ref.air ? sn(it.ref) : nm(it.ref); it.el.querySelector('button').setAttribute('aria-label', nm(it.ref)); }
   }
-  hotelEl.querySelector('span').textContent = `${t.cities.makkah} · ${t.ui.here}`;
   renderTop(); renderDock(); renderPanel(); visibility(false); layout();
   // the panel side follows reading direction, so re-frame the camera
   if (!S.attract) fly(S.sel ? currentSelVB() : S.region ? frame(regionByIso[S.region].b) : sectionVB(S.sec));
