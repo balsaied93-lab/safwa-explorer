@@ -310,7 +310,7 @@ const I = {
 };
 const icon = (k, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}">${I[k] || ''}</svg>`;
 const W = D.W, H = D.H, PANEL = 560 + 26 + 50;
-const S = {lang:'ar', sec:'home', sel:null, region:null, layers:{rail:false, roads:false, air:false}, vb:[0,0,W,H], attract:false, last:Date.now()};
+const S = {lang:'ar', sec:'home', sel:null, region:null, layers:{rail:true, roads:false, air:false}, vb:[0,0,W,H], attract:false, last:Date.now()};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T = () => D.text[S.lang], U = () => T().ui;
@@ -634,11 +634,11 @@ function setLang(l) {
 function currentSelVB() { const p = byId[S.sel]; if (p.rail) return frame(p.b); const base = sectionVB(S.sec); return frame([p.xy[0], p.xy[1], p.xy[0], p.xy[1]], S.sec === 'more' ? W / 45 : Math.max(base[2] / 2.6, W / 260)); }
 
 /* ---------- idle / attract mode ----------
-   After IDLE ms without a touch the screen resets to the default view (whole Kingdom, Arabic, no rail/road/air layers);
+   After IDLE ms without a touch the screen resets to the default view (whole Kingdom, Arabic, rail layer on, roads and airports off);
    in motion mode the guided tour then starts. */
 const IDLE = 20 * 60 * 1000;
 function resetDefaults() {
-  S.layers = {rail:false, roads:false, air:false}; $('langpop').classList.remove('open');
+  S.layers = {rail:true, roads:false, air:false}; $('langpop').classList.remove('open');
   if (S.lang !== 'ar') setLang('ar');
   go('home');
 }
