@@ -310,7 +310,7 @@ const I = {
 };
 const icon = (k, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}">${I[k] || ''}</svg>`;
 const W = D.W, H = D.H, PANEL = 560 + 26 + 50;
-const S = {lang:'ar', sec:'home', sel:null, region:null, layers:{rail:true, roads:false, air:false}, vb:[0,0,W,H], attract:false, last:Date.now()};
+const S = {lang:'ar', sec:'home', sel:null, region:null, layers:{rail:false, roads:false, air:false}, vb:[0,0,W,H], attract:false, last:Date.now()};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T = () => D.text[S.lang], U = () => T().ui;
@@ -633,7 +633,15 @@ function setLang(l) {
 }
 function currentSelVB() { const p = byId[S.sel]; if (p.rail) return frame(p.b); const base = sectionVB(S.sec); return frame([p.xy[0], p.xy[1], p.xy[0], p.xy[1]], S.sec === 'more' ? W / 45 : Math.max(base[2] / 2.6, W / 260)); }
 
-/* ---------- idle / attract mode ---------- */
+/* ---------- idle / attract mode ----------
+   After IDLE ms without a touch the screen resets to the default view (whole Kingdom, Arabic, no rail/road/air layers);
+   in motion mode the guided tour then starts. */
+const IDLE = 20 * 60 * 1000;
+function resetDefaults() {
+  S.layers = {rail:false, roads:false, air:false}; $('langpop').classList.remove('open');
+  if (S.lang !== 'ar') setLang('ar');
+  go('home');
+}
 const TOUR = ['haram','nabawi','train','arafat','quba','turaif','jawatha','ahsa','balad','hegra','taif','hira'];
 let tourI = 0, tourT = 0, ribT = 0;
 function startAttract() {
@@ -647,9 +655,9 @@ function startAttract() {
 function stopAttract() { S.attract = false; $('map').classList.remove('attract'); clearInterval(tourT); clearInterval(ribT); }
 document.addEventListener('pointerdown', e => { S.last = Date.now(); if (S.attract && !e.target.closest('#preview')) stopAttract(); }, true);
 setInterval(() => {
-  if (S.attract || Date.now() - S.last <= 90000) return;
-  if (S.mode === 'motion') startAttract();
-  else if (S.sec !== 'home' || S.sel || S.region || S.lang !== 'ar') { S.last = Date.now(); if (S.lang !== 'ar') setLang('ar'); go('home'); }
+  if (S.attract || Date.now() - S.last <= IDLE) return;
+  S.last = Date.now(); resetDefaults();
+  if (S.mode === 'motion') { const t0 = S.last; setTimeout(() => { if (S.last === t0 && !S.attract && S.mode === 'motion') startAttract(); }, 3000); }
 }, 2000);
 /* display mode: "motion" (camera flights, animation, idle tour) or "static" (instant changes, no motion, idle returns home).
    Choose it from the Kingdom panel, or start the kiosk at …#static */
