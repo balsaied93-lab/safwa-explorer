@@ -61,7 +61,7 @@ button{font:inherit;color:inherit}
 #map{position:absolute;left:0;top:96px;width:1920px;height:872px;overflow:hidden;background:var(--sea)}
 /* the camera: during motion the rendered map moves as one GPU layer; it is redrawn crisply only when motion stops (or the bitmap would get too blurry) */
 #cam{position:absolute;left:0;top:0;width:1920px;height:872px;transform-origin:0 0}#cam.moving{will-change:transform}
-#map svg{position:absolute;left:-480px;top:-218px;width:2880px;height:1308px}
+#svg{position:absolute;left:-480px;top:-218px;width:2880px;height:1308px}
 #cam.moving .t4,#cam.moving .bd,#cam.moving .ft,#cam.moving .cm{display:none}
 .nb{fill:#ede7dc;stroke:#d5cab8;stroke-width:1;vector-effect:non-scaling-stroke}
 .region{fill:#fffdf8;stroke:#c8b071;stroke-width:1.6;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s var(--ease)}
